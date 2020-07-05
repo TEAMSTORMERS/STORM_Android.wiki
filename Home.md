@@ -1,5 +1,5 @@
 # About App
-- [App Font](https://github.com/TEAMSTORMERS/STORM_Android/wiki/AppFont)
+- [App Font](https://github.com/TEAMSTORMERS/STORM_Android/wiki/App-Font)
 
 
 
