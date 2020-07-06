@@ -8,6 +8,7 @@
 - [StormEditText](https://github.com/TEAMSTORMERS/STORM_Android/wiki/StormEditText)
 - [StormDialog](https://github.com/TEAMSTORMERS/STORM_Android/wiki/StormDialog)
 - [StormButton](https://github.com/TEAMSTORMERS/STORM_Android/wiki/StormButton)
+- [StormCard](https://github.com/TEAMSTORMERS/STORM_Android/wiki/StormCard)
 
 # Git
 
