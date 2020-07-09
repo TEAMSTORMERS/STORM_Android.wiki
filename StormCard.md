@@ -6,10 +6,6 @@
   - 우측 상단 하트 버튼의 노출 여부
 - `app:isTouchable`
   - 더블 탭으로 하트를 선택가능한지 여부
-- `android:layout_marginVertical`
-  - 세로 여백
-- `android:layout_marginHorizontal`
-  - 가로 여백
 
 ### 하트 선택 여부
 - `heartState`
