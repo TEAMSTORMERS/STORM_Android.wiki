@@ -1,36 +1,63 @@
 ## StormDialog 사용방법
 
-### `StormDialogBuilder(dialogType: Int)`
+#### `StormDialogBuilder(dialogImg: Int, title: String)`로 StormDialog Build하기
 
-자주 사용할 것 같은 형태의 dialog는 dialogType으로 StringBuilder companion object에 미리 정의해놓고 사용할 수 있음
-이 경우 단순히 dialogType 파라미터 하나만으로 build()가 가능
+- 필수 속성
+  - `dialogImg` : 아래 세 가지 중 하나를 선택하여 사용하면 됨
+    - `StormDialogBuilder.STORM_LOGO`
+      - 스톰 로고
 
-현재 정의된 dialogType은
-- const val CODE_FOR_PARTICIPATION = 1
+    - `StormDialogBuilder.THUNDER_LOGO`
+      - 번개 모양 로고
 
-### `StormDialogBuilder(@DrawableRes imageRes: Int, title: String)`
+    - `StormDialogBuilder.LOADING_LOGO`
+      - 로딩 중 애니메이션
 
-커스텀하기를 원하는 경우 사용
+  - `title` : 다이얼로그에 들어갈 타이틀
 
-#### 필수 파라미터
-- imageRes: Int
-- title: String
+- 선택 속성
+  - `setContentRes(contentRes: Int)`
+    - 내용으로 들어갈 레이아웃의 ID ex) `R.layout.view_rule_reminder`
 
-#### 빌드 파라미터
-- contentRes: Int?
-- buttonArray: ArrayList<StormDialogButton>?
-- horizontalButtonArray: ArrayList<StormDialogButton>?
+  - `setContentText(contentText: String)`
+    - 내용으로 들어갈 텍스트
 
-- 빌드 파라미터의 경우 setter를 이용하여 적용 가능
+  - `setButtonArray(stormDialogButtonArray: ArrayList<StormDialogButton>)`
+    - 세로 버튼으로 사용될 버튼 이름과 리스너로 이루어진 `StormDialogButton`들의 배열
 
-### `StormDialogButton`
+  - `setHorizontalArray(stormDialogButtonArray: ArrayList<StormDialogButton>)`
+    - 가로 버튼으로 사용될 버튼 이름과 리스너로 이루어진 `StormDialogButton`들의 배열
+
+- 주의사항
+> `ContentRes`와 `ContentText`를 함께 사용하면 예외가 발생하기 때문에 둘 중 하나만 사용하거난 둘 다 사용하지 말 것.<br>
+> 가로 버튼과 세로 버튼을 함께 사용할 경우 가로 버튼은 가장 아래에 위치하게 됨
+
+- Build
+  - 필요한 속성을 모두 지정하였으면 `.build()` 메서드로 최종 `StormDialog` 인스턴스를 리턴받을 수 있다.
+
+- 다이얼로그 띄우기
+  - 생성된 `StormDialog` 인스턴스에서 `.show(manager: FragmentManager, tag: String)` 메서드를 사용하면 다이얼로그가 띄워짐
+
+- 예제코드
+```
+StormDialogBuilder(StormDialogBuilder.STORM_LOGO, "브레인스토밍 룰 리마인더")
+    .setContentRes(R.layout.view_rule_reminder)
+    .setHorizontalArray(buttonArray)
+    .build()
+    .show(supportFragmentManager, "rulereminder")
+```
+
+
+#### `StormDialogButton`
 버튼을 추가 하고자 할 때 해당 모델을 이용
 
-#### 프로퍼티
-- val text: String,
-- val listener: StormDialogButton.OnClickListener
-
-해당 모델에 원하는 데이터를 입력한 후 ArrayList의 형태로 빌더에 사용 가능
+- 프로퍼티
+  - `text: String`
+    - 버튼에 들어갈 텍스트 ex) 확인, 취소 등등
+  - `accentColor: Boolean`
+    - 버튼에 강조 색이 들어가는지 여부
+  - `listener: StormDialogButton.OnClickListener`
+    - 버튼을 눌렀을 때 실행될 콜백 리스너
 
 예제 코드
 
@@ -38,51 +65,26 @@
 val buttonArray = ArrayList<StormDialogButton>()
 
         buttonArray.add(
-            StormDialogButton(
-                "확인",
-                object :
-                    StormDialogButton.OnClickListener {
-                    override fun onClick() {
-                        Toast.makeText(applicationContext, "확인 눌렀음", Toast.LENGTH_SHORT).show()
-                    }
-                })
+            StormDialogButton("취소", true, object : StormDialogButton.OnClickListener {
+                override fun onClick() {
+                    Toast.makeText(applicationContext, "취소 눌렀음", Toast.LENGTH_SHORT).show()
+                }
+            })
         )
 
         buttonArray.add(
-            StormDialogButton(
-                "취소",
-                object :
-                    StormDialogButton.OnClickListener {
-                    override fun onClick() {
-                        Toast.makeText(applicationContext, "취소 눌렀음", Toast.LENGTH_SHORT).show()
-                    }
-                })
+            StormDialogButton("확인", true, object : StormDialogButton.OnClickListener {
+                override fun onClick() {
+                    Toast.makeText(applicationContext, "확인 눌렀음", Toast.LENGTH_SHORT).show()
+                }
+            })
         )
 
-        buttonArray.add(
-            StormDialogButton(
-                "삭제",
-                object :
-                    StormDialogButton.OnClickListener {
-                    override fun onClick() {
-                        Toast.makeText(applicationContext, "삭제 눌렀음", Toast.LENGTH_SHORT).show()
-                    }
-                })
-        )
-
-        StormDialogBuilder(
-            R.drawable.h_roundstart_popup_symbol,
-            "테스트입니다"
-        )
-            .setContentRes(R.layout.view_participation_code)
-            .setButtonArray(buttonArray)
+        StormDialogBuilder(StormDialogBuilder.STORM_LOGO, "브레인스토밍 룰 리마인더")
+            .setContentRes(R.layout.view_rule_reminder)
             .setHorizontalArray(buttonArray)
             .build()
-            .show(supportFragmentManager, StormDialog.TAG)
-    }
+            .show(supportFragmentManager, "rulereminder")
 ```
-
-### 결과 이미지 
-<img src="https://user-images.githubusercontent.com/57310034/86512469-8e6cd100-be3d-11ea-8cb6-f234648c984f.png" width="40%" height="40%" title="예제" alt="StormDialog"></img>
 
 
