@@ -87,4 +87,4 @@ val buttonArray = ArrayList<StormDialogButton>()
             .show(supportFragmentManager, "rulereminder")
 ```
 
-
+<img src="https://user-images.githubusercontent.com/57310034/87042068-1a13a280-c22e-11ea-97f3-9f5532002fe2.png" width="30%" height="30%"/>
