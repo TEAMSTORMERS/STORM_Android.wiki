@@ -4,16 +4,10 @@
 ```
 <com.stormers.storm.customwidget.StormEditText
         android:id="@+id/textview_round_goal"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="23dp"
         android:hint="라운드 목표"
-        android:layout_marginTop="13dp"
-        app:showRemoveAll="true"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_round_time"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textview_roundnumber" />
+        app:showRemoveAll="true" />
 ```
 
 ### 사용해야 하는 속성
@@ -25,5 +19,12 @@
 
 - `android:layout_width`
 - `android:layout_height`
+
+### 입력된 문자열 리턴
+- `stormEditText.text`
+
+### 입력된 문자열 검사
+- `if (stormEditText.isNullOrBlank) { ,,, }`
+
 
 > 이 외에는 자동으로 설정되니 디자인이 변경되면 `style.xml`에서 수정
