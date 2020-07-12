@@ -36,6 +36,8 @@ stormcard.setOnHeartStateChangedListener(object : StormCard.OnHeartStateChangedL
 stormcard.setImageUrl("https://avatars2.githubusercontent.com/u/57310034?s=460&u=3b6de8b863bdc2b902bf6cfe080bc8d34e93c348&v=4")
 ```
 
+- `setBitmap(bitmap: Bitmap)`
+
 ### Id 설정/조회
 - `setCardId(id: Int)`
 - `getCardId()`
