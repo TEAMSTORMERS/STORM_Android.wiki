@@ -272,3 +272,7 @@ BitmapConverter.kt
 
 **📢Notification**
 
+<br><br><br>
+## 📌 핵심 기능 화면 정리
+![readme2](https://user-images.githubusercontent.com/52772787/87800196-09e07080-c889-11ea-9afc-20be226a7b1c.png)
+
