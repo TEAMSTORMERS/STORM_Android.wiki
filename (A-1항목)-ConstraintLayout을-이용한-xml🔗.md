@@ -1,4 +1,4 @@
-##(A-1항목) ConstraintLayout을 이용한 xml🔗
+## (A-1항목) ConstraintLayout을 이용한 xml🔗
 
 **1️⃣ constraintLayout의 다양한 속성 활용**
 
@@ -94,5 +94,6 @@
 
 	➡️ item_card_detail.xml
 
-<br><br>
+<br>
 
+![readme1](https://user-images.githubusercontent.com/52772787/87803510-883f1180-c88d-11ea-95ee-c42f7d7532fd.png)
