@@ -135,7 +135,7 @@
 ![KakaoTalk_20200717_224015161](https://user-images.githubusercontent.com/56873136/87804461-def91b00-c88e-11ea-94f9-1d34cae763c0.gif)
 
 
-CanvasDrawingFragment.kt
+**CanvasDrawingFragment.kt**
 
 ~~~kotlin  
     private var isDrew = false
@@ -189,7 +189,7 @@ CanvasDrawingFragment.kt
 
 **✔️ 비트맵을 문자열로 변환하여 DB에 저장**
 
-BitmapConverter.kt
+**BitmapConverter.kt**
 
 ~~~kotlin  
     object BitmapConverter {
@@ -230,7 +230,8 @@ BitmapConverter.kt
 <br><br>
 
 **📶socket 통신**
-**< SocketClient >**
+
+**SocketClientObject**
 
 	object SocketClient {  
     private val TAG = javaClass.name  
@@ -289,7 +290,7 @@ BitmapConverter.kt
 	    } 
 	}
 
-**< HostRoundSettingFragment >**
+**HostRoundSettingFragment**
 
     fun joinRoundRoom(){  
       
@@ -307,7 +308,7 @@ BitmapConverter.kt
         })  
     }
 
-**< RoundStarFragment >**
+**<RoundStarFragment>**
 
 fun refreshParticipantSocket() {  
     SocketClient.getInstance()  
