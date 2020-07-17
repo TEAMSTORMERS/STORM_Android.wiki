@@ -357,9 +357,6 @@ fun refreshParticipantSocket() {
 ~~~
 <br>
 
-📌 스플래쉬 애니메이션
-
-![KakaoTalk_20200717_220423480](https://user-images.githubusercontent.com/56873136/87791347-0e069100-c87d-11ea-966e-31692ea3f967.gif)
 
 **📢Notification**
 
