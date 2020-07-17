@@ -7,6 +7,6 @@
 <img src = "https://user-images.githubusercontent.com/56873136/87797616-ecf66e00-c885-11ea-811b-590acdab8ed3.JPG" width = 300>
 <img src = "https://user-images.githubusercontent.com/56873136/87799143-d7824380-c887-11ea-858d-6c9b83d857ed.JPG" width = 300>
 
-**- 중복코드를 최소화하기 위해 Base를 만들어 재사용율을 높였습니다.**
+- **중복코드를 최소화하기 위해 Base를 만들어 재사용율을 높였습니다.**
 
 <img src = "https://user-images.githubusercontent.com/56873136/87798885-82dec880-c887-11ea-89ee-c09b62ea6dc1.JPG" width = 300>
