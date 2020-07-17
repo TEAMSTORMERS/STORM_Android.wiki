@@ -339,7 +339,7 @@ fun refreshParticipantSocket() {
     
 ## 📌 라운드 대기 중 로딩 애니메이션
 
-![KakaoTalk_20200717_220456068](https://user-images.githubusercontent.com/56873136/87791761-c9c7c080-c87d-11ea-9f6a-de3c3483d485.gif)
+![KakaoTalk_20200717_223922331](https://user-images.githubusercontent.com/56873136/87804075-57aba780-c88e-11ea-847e-ca4e41c72537.gif)
 
 ~~~kotlin  
     <com.airbnb.lottie.LottieAnimationView
