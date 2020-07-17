@@ -229,7 +229,7 @@ CanvasDrawingFragment.kt
 
 <br><br>
 
-**📶socket 통신**
+**📶Socket 통신**
 
 **SocketClientObject**
 
