@@ -231,7 +231,9 @@ BitmapConverter.kt
 **1️⃣ Lottie Animation**
   **: 스플래쉬, 로그인, 라운드 대기 중 로딩**
   
-📌 로그인 애니메이션
+## 📌 로그인 애니메이션
+![KakaoTalk_20200717_220423480](https://user-images.githubusercontent.com/56873136/87791347-0e069100-c87d-11ea-966e-31692ea3f967.gif)
+
 
 ~~~kotlin  
     private fun initView() {  
@@ -244,7 +246,9 @@ BitmapConverter.kt
 
 <br>
     
-📌 라운드 대기 중 로딩 애니메이션
+## 📌 라운드 대기 중 로딩 애니메이션
+
+![KakaoTalk_20200717_220456068](https://user-images.githubusercontent.com/56873136/87791761-c9c7c080-c87d-11ea-9f6a-de3c3483d485.gif)
 
 ~~~kotlin  
     <com.airbnb.lottie.LottieAnimationView
