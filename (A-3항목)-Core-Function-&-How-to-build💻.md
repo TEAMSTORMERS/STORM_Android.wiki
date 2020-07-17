@@ -226,6 +226,22 @@ BitmapConverter.kt
 
 **📶socket 통신**
 
+    fun joinRoundRoom(){  
+      
+        SocketClient.getInstance()  
+        SocketClient.connection()  
+      
+        SocketClient.sendEvent("joinRoom", "roomCode")  
+        SocketClient.sendEvent("roundSetting", "roomCode")  
+      
+        SocketClient.responseEvent("roundComplete", Emitter.Listener {  
+      Log.d("SocketJoinRoom", "Success.")  
+      
+            //방에 들어갔으면 프래그먼트 전환  
+      goToFragment(RoundStartFragment::class.java, null)  
+        })  
+    }
+
 **🎥Animation 적용**
 
 **1️⃣ Lottie Animation**
