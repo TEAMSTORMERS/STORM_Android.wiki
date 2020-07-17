@@ -302,6 +302,19 @@ BitmapConverter.kt
         })  
     }
 
+**< RoundStarFragment >**
+
+fun refreshParticipantSocket() {  
+    SocketClient.getInstance()  
+    SocketClient.connection()  
+  
+    SocketClient.responseEvent("roundComplete", Emitter.Listener {  
+  Log.d("refresh_socket", "참가자가 들어왔습니다.")  
+        showRoundUserLIst(preference.getRoundIdx()!!)  
+    })  
+}
+
+
 **🎥Animation 적용**
 
 **1️⃣ Lottie Animation**
