@@ -36,7 +36,7 @@
 
     implementation "androidx.room:room-runtime:2.2.5"
     
-**drawing 관련 라이브러리**
+**Drawing 관련 라이브러리**
 
     implementation 'com.github.gcacace:signature-pad:1.3.1'
 			
