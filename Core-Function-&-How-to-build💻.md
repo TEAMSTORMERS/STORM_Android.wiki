@@ -1,33 +1,45 @@
-**🚪로그인 Kakao api, Google api 사용**
+## 🚪로그인 Kakao api, Google api 사용
 
- **firebaseAuth, googleSignInClient, user, RC_SIGN_IN 객체를 전역으로 선언**
+- firebaseAuth, googleSignInClient, user, RC_SIGN_IN 객체를 전역으로 선언
 
+~~~kotlin
     private lateinit var firebaseAuth: FirebaseAuth  
     private lateinit var googleSignInClient: GoogleSignInClient  
     private val RC_SIGN_IN = 99 //private const val TAG = "GoogleActivity"  
     val user = FirebaseAuth.getInstance().currentUser**
+~~~
 
-**GoogleSignInOption객체를 구성할 때 requestIdToken을 호출
-로그인 버튼을 눌렀을 때 signIn 함수 실행되고 구글 계정 인증 Activity가 실행**
+<br>
 
+- GoogleSignInOption객체를 구성할 때 requestIdToken을 호출
+- 로그인 버튼을 눌렀을 때 signIn 함수 실행되고 구글 계정 인증 Activity가 실행
+
+~~~kotlin
     imagebutton_login_google.setOnClickListener {  
       signIn()  
         Log.d("GoogleLogIn", "버튼 눌림")  
     }  
+~~~
       
+~~~kotlin
     val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)  
         .requestIdToken(getString(R.string.default_web_client_id))  
         .requestEmail()  
         .build()
+~~~    
     
-    
+~~~kotlin
     private fun signIn() {  
         val signInIntent = googleSignInClient.signInIntent  
       startActivityForResult(signInIntent, RC_SIGN_IN)  
     }
+~~~
 
-**로그인이 정상적으로 수행되고 requestCode가 RC_SIGN_IN이면 firebaseWithGoogle함수 호출**
+<br>
 
+- 로그인이 정상적으로 수행되고 requestCode가 RC_SIGN_IN이면 firebaseWithGoogle함수 호출
+
+~~~kotlin
 	if (requestCode == RC_SIGN_IN) {  
     val task = GoogleSignIn.getSignedInAccountFromIntent(data)  
     try {  
@@ -37,11 +49,15 @@
 			  Log.w("LoginActivity", "Google sign in failed", e)  
       }  
 	}
+~~~
 
-**GoogleSignInAccount객체에서 IdToken을 가져와  FirebaseAuth로 교환하고 인증**
+<br>
 
-**➡️ 성공적으로 수행되면 RetrofitClient를 통해서 서버로 userName, userTokenGoogle, userUploadUser 송신**
+- GoogleSignInAccount객체에서 IdToken을 가져와  FirebaseAuth로 교환하고 인증
 
+➡️ 성공적으로 수행되면 RetrofitClient를 통해서 서버로 userName, userTokenGoogle, userUploadUser 송신
+
+~~~kotlin
 	private fun firebaseAuthWithGoogle(acct: GoogleSignInAccount) {  
 	    Log.d("LoginActivity", "firebaseAuthWithGoogle:" + acct.id!!)  
   
@@ -93,18 +109,23 @@
 	        finish()  
 	    }  
 	}
+~~~
+
+<br>
 
  **Kakao api**
 
- **- Application을 상속하는 GlobalAppication.kt**
+ - Application을 상속하는 GlobalAppication.kt
 
- **- KakaoAdapter를 상속하는 KakaoSDKAdapter**
+ - KakaoAdapter를 상속하는 KakaoSDKAdapter
 
- **- SessionCallback.kt를 별도로 생성**
+ - SessionCallback.kt를 별도로 생성
  
-**<SessionCallback.kt>**
-**SessionCallback.kt에서 로그인 세션이 성공했을 때와 실패했을 때의 행동을 정의**
+<SessionCallback.kt>
 
+- SessionCallback.kt에서 로그인 세션이 성공했을 때와 실패했을 때의 행동을 정의
+
+~~~kotlin
     override fun onSessionOpenFailed(exception: KakaoException?) {  
         Log.e("KaKaoLogin","Session Call back :: onSessionOpenFailed ${exception?.message}")  
     }  
@@ -127,10 +148,11 @@
       }  
         })  
     }
+~~~
 
 <br><br>
 
-**🎨Drawing 기능 구현**
+## 🎨Drawing 기능 구현
 
 ![KakaoTalk_20200717_224015161](https://user-images.githubusercontent.com/56873136/87804461-def91b00-c88e-11ea-94f9-1d34cae763c0.gif)
 
@@ -169,7 +191,7 @@
 
 <br><br>
 
-**💾Drawing 파일처리 및 저장**
+## 💾Drawing 파일처리 및 저장
 
 **✔️ 그린 그림을 DB에 저장**
 
@@ -229,10 +251,11 @@ CanvasDrawingFragment.kt
 
 <br><br>
 
-**📶Socket 통신**
+## 📶Socket 통신
 
 **SocketClientObject**
 
+~~~kotlin
 	object SocketClient {  
     private val TAG = javaClass.name  
   
@@ -289,9 +312,11 @@ CanvasDrawingFragment.kt
 		  }  
 	    } 
 	}
+~~~
 
 **HostRoundSettingFragment**
 
+~~~kotlin
     fun joinRoundRoom(){  
       
         SocketClient.getInstance()  
@@ -307,9 +332,11 @@ CanvasDrawingFragment.kt
       goToFragment(RoundStartFragment::class.java, null)  
         })  
     }
+~~~
 
 **<RoundStarFragment>**
 
+~~~kotlin
 fun refreshParticipantSocket() {  
     SocketClient.getInstance()  
     SocketClient.connection()  
@@ -319,14 +346,17 @@ fun refreshParticipantSocket() {
         showRoundUserLIst(preference.getRoundIdx()!!)  
     })  
 }
+~~~
 
+<br><br>
 
-**🎥Animation 적용**
+## 🎥Animation 적용
 
 **1️⃣ Lottie Animation**
   **: 스플래쉬, 로그인, 라운드 대기 중 로딩**
   
-## 📌 로그인 애니메이션
+📌 로그인 애니메이션
+
 ![KakaoTalk_20200717_220423480](https://user-images.githubusercontent.com/56873136/87791347-0e069100-c87d-11ea-966e-31692ea3f967.gif)
 
 
@@ -341,7 +371,7 @@ fun refreshParticipantSocket() {
 
 <br>
     
-## 📌 라운드 대기 중 로딩 애니메이션
+📌 라운드 대기 중 로딩 애니메이션
 
 ![KakaoTalk_20200717_223922331](https://user-images.githubusercontent.com/56873136/87804075-57aba780-c88e-11ea-847e-ca4e41c72537.gif)
 
