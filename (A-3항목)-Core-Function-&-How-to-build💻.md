@@ -132,6 +132,9 @@
 
 **🎨Drawing 기능 구현**
 
+![KakaoTalk_20200717_224015161](https://user-images.githubusercontent.com/56873136/87804461-def91b00-c88e-11ea-94f9-1d34cae763c0.gif)
+
+
 CanvasDrawingFragment.kt
 
 ~~~kotlin  
