@@ -225,6 +225,66 @@ BitmapConverter.kt
 <br><br>
 
 **📶socket 통신**
+**< SocketClient >**
+
+	object SocketClient {  
+    private val TAG = javaClass.name  
+  
+	  //Todo: URL 받으면 추가하기  
+		  private const val SERVER_URL = "http://52.78.113.197:3000"  
+  
+	  private var socket: Socket? = null  
+  
+	 fun getInstance() : Socket? {  
+        if (socket == null) {  
+            socket = init()  
+        }  
+  
+        return socket  
+	  }  
+	    fun connection(){  
+        socket?.connect()  
+    }  
+  
+    private fun init(): Socket? {  
+        if (socket == null) {  
+            try {  
+                socket = IO.socket(SERVER_URL)  
+            } catch (e: URISyntaxException) {  
+                e.printStackTrace()  
+            }  
+        }  
+  
+        Log.d(TAG, socket.toString())  
+  
+        return socket  
+	  }  
+  
+    fun responseEvent(event: String, callback: Emitter.Listener) {  
+        if (init() != null) {  
+            socket!!.on(event, callback)  
+        } else {  
+            Log.d(TAG, "initial is failed")  
+        }  
+    }  
+  
+    fun sendEvent(event: String, data: String) : Boolean {  
+        return if (init() != null) {  
+            try {  
+                socket!!.emit(event, data)  
+                true  
+	  } catch (e: JSONException) {  
+                e.printStackTrace()  
+                false  
+	  }  
+        } else {  
+            Log.d(TAG, "initial is failed")  
+            false  
+		  }  
+	    } 
+	}
+
+**< HostRoundSettingFragment >**
 
     fun joinRoundRoom(){  
       
